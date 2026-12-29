@@ -107,9 +107,10 @@
             <h2>Solving BipedalWalker with Reinforcement Learning</h2>
             <p class="meta">July 2026 · MECH 262, Santa Clara University</p>
             <ul>
-              <li>Trained and tuned Proximal Policy Optimization (PPO) and Soft Actor-Critic (SAC) agents on Gymnasium’s BipedalWalker-v3. SAC reached the standard environment’s 300-point target in fewer training steps than PPO.</li>
-              <li>Randomized gravity, motor torque, terrain friction, and body properties during PPO training. The policy learned faster and adapted better to modest changes in the simulated physics.</li>
-              <li>Compared vector observations with stacked image frames and improved pixel-based learning with a pretrained, frozen vision encoder. Transferring weights from the standard course helped the agent clear some Hardcore obstacles, but it still stalled at larger ones.</li>
+              <li>Reached a mean reward of 300 on Gymnasium’s BipedalWalker-v3 in about 300,000 training steps with Soft Actor-Critic (SAC), compared with about 2.1 million steps with Proximal Policy Optimization (PPO).</li>
+              <li>In a single-seed test with 25% perturbations to the simulated physics, PPO trained with dynamics randomization scored about 70 in mean return, roughly 120 points above the standard policy’s −50.</li>
+              <li>Pixel-based SAC with a pretrained vision encoder recorded a mean evaluation reward of −73 at 1 million steps, compared with −119 at 850,000 steps for the end-to-end run.</li>
+              <li>Transferred SAC weights to Hardcore terrain and recorded a mean evaluation reward of about 43 after 10 million steps, below the 300-point target.</li>
             </ul>
             <div class="tags">
               <span class="tag">Reinforcement Learning</span>
