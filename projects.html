@@ -57,20 +57,19 @@
 
         <div class="cards project-list">
           <article class="card">
-            <h2>StrokeShield — Sketch Repair for ControlNet</h2>
+            <h2>StrokeShield — LLaVA Sketch Repair for ControlNet</h2>
             <p class="meta">2026 · CSEN 342, Santa Clara University</p>
             <ul>
-              <li>Built a sketch repair pipeline that uses a damaged drawing and a text prompt to restore the sketch before it guides Stable Diffusion 1.5 with Scribble ControlNet.</li>
-              <li>Compared a CLIP-conditioned Vision Transformer (ViT) with a decoder conditioned on frozen LLaVA-OneVision features, using 104,000 QuickDraw sketches across 20 categories.</li>
-              <li>Improved stroke F1 from 0.500 to 0.721 on 10,400 held-out sketches with the ViT model. Render LPIPS dropped from 0.411 to 0.314 against renders generated from intact sketches.</li>
+              <li>Built a spatial decoder that uses frozen LLaVA-OneVision features from a damaged sketch and a text prompt to repair the sketch before it guides Stable Diffusion 1.5 with Scribble ControlNet.</li>
+              <li>Built a dataset of 104,000 QuickDraw sketches across 20 categories and tested the decoder on 10,400 held-out drawings, including sketches with missing, extra, or warped strokes.</li>
+              <li>Improved stroke F1 from 0.4998 to 0.7084 and halved sketch LPIPS from 0.2052 to 0.1025. Render LPIPS fell from 0.4113 to 0.3355 against renders generated from intact sketches, with the largest gains on extra strokes and mixed damage.</li>
             </ul>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Computer Vision</span>
               <span class="tag">ControlNet</span>
               <span class="tag">Stable Diffusion</span>
-              <span class="tag">Vision Transformer</span>
-              <span class="tag">LLaVA</span>
+              <span class="tag">LLaVA-OneVision</span>
             </div>
             <a class="card-link" href="https://github.com/duyngoph/StrokeShield" target="_blank" rel="noopener">
               <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
@@ -102,6 +101,24 @@
               <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
               View on GitHub
             </a>
+          </article>
+
+          <article class="card">
+            <h2>Solving BipedalWalker with Reinforcement Learning</h2>
+            <p class="meta">July 2026 · MECH 262, Santa Clara University</p>
+            <ul>
+              <li>Trained and tuned Proximal Policy Optimization (PPO) and Soft Actor-Critic (SAC) agents on Gymnasium’s BipedalWalker-v3. SAC reached the standard environment’s 300-point target in fewer training steps than PPO.</li>
+              <li>Randomized gravity, motor torque, terrain friction, and body properties during PPO training. The policy learned faster and adapted better to modest changes in the simulated physics.</li>
+              <li>Compared vector observations with stacked image frames and improved pixel-based learning with a pretrained, frozen vision encoder. Transferring weights from the standard course helped the agent clear some Hardcore obstacles, but it still stalled at larger ones.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Reinforcement Learning</span>
+              <span class="tag">Robotics</span>
+              <span class="tag">Gymnasium</span>
+              <span class="tag">PPO</span>
+              <span class="tag">SAC</span>
+              <span class="tag">Domain Randomization</span>
+            </div>
           </article>
 
           <article class="card">
