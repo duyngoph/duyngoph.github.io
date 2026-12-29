@@ -108,7 +108,7 @@
             <p class="meta">July 2026 · MECH 262, Santa Clara University</p>
             <ul>
               <li>Reached a mean reward of 300 on Gymnasium’s BipedalWalker-v3 in about 300,000 training steps with Soft Actor-Critic (SAC), compared with about 2.1 million steps with Proximal Policy Optimization (PPO).</li>
-              <li>In a single-seed test with 25% perturbations to the simulated physics, PPO trained with dynamics randomization scored about 70 in mean return, roughly 120 points above the standard policy’s −50.</li>
+              <li>With dynamics randomization, PPO first reached a mean reward of about 290 at roughly 1.9 million steps versus 2.6 million for standard PPO. In a single-seed test with 25% changes to the simulated physics, it scored about 70 versus −50, a gain of roughly 120 points. At 5–15% perturbations, the difference was much smaller, and standard PPO scored slightly higher at 5%.</li>
               <li>Pixel-based SAC with a pretrained vision encoder recorded a mean evaluation reward of −73 at 1 million steps, compared with −119 at 850,000 steps for the end-to-end run.</li>
               <li>Transferred SAC weights to Hardcore terrain and recorded a mean evaluation reward of about 43 after 10 million steps, below the 300-point target.</li>
             </ul>
